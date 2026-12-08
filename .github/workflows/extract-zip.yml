@@ -1,0 +1,25 @@
+name: Extract ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract ZIP
+        run: |
+          unzip -o gta6-favicon-theme.zip
+          rm gta6-favicon-theme.zip
+          rm .github/workflows/extract-zip.yml
+      - name: Commit extracted files
+        run: |
+          git config user.name "huain12"
+          git config user.email "huain324@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Favicon + theme-color: real site icon and match browser bar to nav"
+          git push
